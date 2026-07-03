@@ -53,6 +53,9 @@ Verification check:
 - Run `./scripts/test-iu-hd-deploy.sh` for the IU-HD deploy contract
 - Run `./scripts/validate-iu-hd.sh` for the local Nginx smoke path
 
+See `docs/validation.md` for the repo-native validation scope and the guarded
+deployment boundaries.
+
 ## Direction
 
 The target is not a copy. It is a revamp.

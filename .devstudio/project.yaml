@@ -1,15 +1,35 @@
-name: change-me
-repo_root: change-me
-
-languages: []
-frameworks: []
-
-ci:
-  build: []
-  test: []
-
-devstudio:
-  runtime_model: three-agent
-  backlog_ordering: filename
-  skip_promoted_planning: true
-  one_stage_per_run: true
+schema: 1
+project:
+  name: InternetUnderground
+  kind: static-site
+  owner: lancer1977
+  languages:
+    - html
+    - css
+    - javascript
+    - bash
+    - python
+  frameworks:
+    - github-pages
+    - nginx
+    - docker-compose
+    - cloudflare-dns
+validation:
+  validate: ./scripts/validate.sh
+  deploy_contract: ./scripts/test-iu-hd-deploy.sh
+  scope:
+    - IU-HD Docker/Nginx local smoke test
+    - IU-HD deployment contract checks
+    - Archive link checks are tracked separately because known missing historical links remain
+tracking:
+  primary: local-00-agile
+  repo-state: DEV_STUDIO.md
+docs:
+  index: README.md
+  validation: docs/validation.md
+  deployment:
+    - docs/deploy/issue-2-deployment-health.md
+    - docs/deploy/iu-hd-r620-cloudflare.md
+  archive:
+    - ARCHIVE_INVENTORY.md
+    - BROKEN_LINKS.md

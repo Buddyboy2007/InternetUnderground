@@ -10,7 +10,7 @@ static archive hosting."
 | Decide intended hosting target | Complete | GitHub Pages is the primary static archive target; IU-HD is a separate R620/Cloudflare lane now live and tracked by issue #10. |
 | Verify `index.html` entry point | Live and locally healthy | `https://lancer1977.github.io/InternetUnderground/` returns `HTTP/2 200`; `./scripts/validate-iu-hd.sh` returns `200 OK` for `/` through the local Nginx deployment. |
 | Confirm `/iu/` archive entry point | Live and locally healthy | `https://lancer1977.github.io/InternetUnderground/iu/` returns `HTTP/2 200`; `./scripts/validate-iu-hd.sh` returns `200 OK` for `/iu/` through the local Nginx deployment. |
-| Confirm relative links and assets | Not complete | `python3 scripts/check-archive-links.py --limit 50` finds deeper archive misses; see `BROKEN_LINKS.md` and issue #11. |
+| Confirm relative links and assets | Not complete | `python3 scripts/check-archive-links.py --limit 50` on 2026-07-03 reported `checked_references=30598`, `missing_references=31`, and `unique_missing_references=30`; see `BROKEN_LINKS.md` and issue #11. |
 | Add deployment notes to README | Complete | `README.md` lists the live GitHub Pages URL, planned custom domain, IU-HD endpoint, and verification commands. |
 | Document public archive URL once live | Complete for the primary URL | GitHub Pages is live at `https://lancer1977.github.io/InternetUnderground/`; the custom archive domain remains pending DNS/Pages configuration in issue #12. |
 

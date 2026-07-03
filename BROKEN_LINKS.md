@@ -64,6 +64,12 @@ After that pass, the scanner reports:
 - `missing_references=31`
 - `unique_missing_references=30`
 
+A fresh scan on 2026-07-03 reported:
+
+- `checked_references=30598`
+- `missing_references=31`
+- `unique_missing_references=30`
+
 Remaining missing targets are grouped below.
 
 ### Missing Historical Article Pages

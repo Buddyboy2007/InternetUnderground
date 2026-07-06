@@ -1,0 +1,15 @@
+{
+  "lastUpdated": "2026-07-06",
+  "name": "InternetUnderground",
+  "repoLabel": "lancer1977/InternetUnderground",
+  "schemaVersion": 1,
+  "slug": "internetunderground",
+  "status": "active",
+  "summary": "This is the base branch for the Internet Underground project. It is v0, the OG reference point, and the starting point for the rewrite.",
+  "tags": [
+    "apps",
+    "ui",
+    "html",
+    "docs"
+  ]
+}

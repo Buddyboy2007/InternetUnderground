@@ -29,6 +29,20 @@ a:hover {
 	padding: 18px 20px 28px;
 }
 
+.archive-ad-panel {
+	margin: 18px auto 12px;
+}
+
+.archive-issue-panel {
+	margin: 24px auto 56px;
+	max-width: calc(100% - 32px);
+}
+
+.archive-issue-panel > tbody > tr > td,
+.archive-issue-panel > tr > td {
+	vertical-align: top;
+}
+
 .archive-panel font[size="7"] {
 	font-size: 3rem;
 	line-height: 1;
@@ -55,4 +69,49 @@ a:hover {
 
 .archive-list table {
 	width: 100%;
+}
+
+@media (max-width: 760px) {
+	.archive-ad-panel {
+		margin: 10px auto;
+		max-width: calc(100% - 20px);
+	}
+
+	.archive-issue-panel {
+		margin: 0 auto 36px;
+		max-width: 100%;
+		width: 100% !important;
+	}
+
+	.archive-issue-panel,
+	.archive-issue-panel > tbody,
+	.archive-issue-panel > tbody > tr,
+	.archive-issue-panel > tbody > tr > td,
+	.archive-issue-panel > tr,
+	.archive-issue-panel > tr > td {
+		display: block;
+		width: auto !important;
+	}
+
+	.archive-issue-panel > tbody > tr > td:first-child,
+	.archive-issue-panel > tbody > tr > td:last-child,
+	.archive-issue-panel > tr > td:first-child,
+	.archive-issue-panel > tr > td:last-child {
+		display: none;
+	}
+
+	.archive-issue-panel > tbody > tr > td:nth-child(2),
+	.archive-issue-panel > tr > td:nth-child(2) {
+		padding: 18px 14px 28px;
+	}
+
+	.archive-issue-panel img[align="right"] {
+		float: none;
+		display: block;
+		margin: 0 auto 18px;
+	}
+
+	.archive-issue-panel nobr {
+		white-space: normal;
+	}
 }

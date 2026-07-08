@@ -49,6 +49,8 @@ Verification check:
   landing page loads
 - Open `https://lancer1977.github.io/InternetUnderground/iu/` and confirm the
   archive entry point works
+- Open `/compare/` from the hosted root to compare the preserved rendering with
+  the HD shell for a selected archive path
 - Check that relative assets resolve when served from GitHub Pages
 - Run `./scripts/test-iu-hd-deploy.sh` for the IU-HD deploy contract
 - Run `./scripts/validate-iu-hd.sh` for the local Nginx smoke path

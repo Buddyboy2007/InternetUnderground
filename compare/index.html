@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Internet Underground Compare</title>
+	<link rel="stylesheet" href="compare.css">
+</head>
+<body>
+	<header class="compare-header">
+		<div>
+			<a class="compare-brand" href="../">Internet Underground</a>
+			<h1>Original / HD Compare</h1>
+		</div>
+		<nav class="compare-links" aria-label="Compare navigation">
+			<a href="../iu/">Archive</a>
+			<a href="../iu/webguide/">WebGuide</a>
+		</nav>
+	</header>
+
+	<main class="compare-app">
+		<form class="compare-controls" id="compare-form">
+			<label class="path-field">
+				<span>Archive path</span>
+				<input id="archive-path" name="path" type="text" value="/iu/webguide/culture/c_cn.htm" autocomplete="off" spellcheck="false">
+			</label>
+			<button type="submit">Load</button>
+			<div class="mode-tabs" role="tablist" aria-label="Compare mode">
+				<button type="button" class="mode-tab" data-mode="split" aria-pressed="true">Split</button>
+				<button type="button" class="mode-tab" data-mode="original" aria-pressed="false">Original</button>
+				<button type="button" class="mode-tab" data-mode="hd" aria-pressed="false">HD</button>
+			</div>
+		</form>
+
+		<div class="compare-status" id="compare-status" role="status">Loading comparison...</div>
+
+		<section class="frames split" id="frames" aria-label="Original and HD comparison">
+			<article class="frame-panel original-panel">
+				<div class="frame-title">
+					<h2>Original</h2>
+					<a id="original-open" href="../iu/webguide/culture/c_cn.htm">Open source</a>
+				</div>
+				<iframe id="original-frame" title="Original archive rendering" sandbox="allow-same-origin allow-scripts allow-forms allow-popups"></iframe>
+			</article>
+			<article class="frame-panel hd-panel">
+				<div class="frame-title">
+					<h2>HD</h2>
+					<a id="hd-open" href="../iu/webguide/culture/c_cn.htm">Open source</a>
+				</div>
+				<iframe id="hd-frame" title="HD archive rendering" sandbox="allow-same-origin allow-scripts allow-forms allow-popups"></iframe>
+			</article>
+		</section>
+	</main>
+
+	<script src="compare.js"></script>
+</body>
+</html>

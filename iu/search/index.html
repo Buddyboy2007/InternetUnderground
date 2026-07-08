@@ -1,52 +1,27 @@
 <HTML>
 <HEAD>
 <LINK REL="stylesheet" HREF="/iu/site.css?v=20260624-readable">
+<LINK REL="stylesheet" HREF="/iu/section.css?v=20260624-readable">
+<LINK REL="stylesheet" HREF="/iu/search/search.css?v=20260708-static-search">
 <TITLE>search</TITLE>
 <META NAME="viewport" CONTENT="width=device-width, initial-scale=1">
 <SCRIPT SRC="/iu/site-nav.js?v=20260625-nav" DEFER></SCRIPT>
 </HEAD>
-<BODY BGCOLOR=FFFFFF TEXT=F0D000>
-<CENTER>
-&nbsp;
-<BR>
-
-
-<P>
-<TABLE BORDER=1 BGCOLOR=000000>
-<TR>
-<TD WIDTH=500 ALIGN=CENTER VALIGN=CENTER>
-
-&nbsp;<P><BR>
-
-<FONT SIZE=2 FACE="arial, helvetica">
-<B>enter keyword(s):&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</B><BR></FONT>
-
-<form method="get" action="http://search.atomz.com/search/">
-<input type="text" name="sp-q" value="" SIZE=24>
-<input type=submit value="SEARCH">
-<input type=hidden name="sp-a" value="sp1001263c">
-</form>
-
-
-<P>
-<BR>
-<BR>
+<BODY CLASS="search-body" BGCOLOR=FFFFFF TEXT=F0D000>
+<MAIN CLASS="search-shell">
+<SECTION CLASS="search-panel section-panel">
+<H1>Search Internet Underground</H1>
+<FORM CLASS="search-form" ID="iu-search-form" METHOD="get" ACTION="/iu/search/">
+<INPUT ID="iu-search-query" TYPE="search" NAME="q" VALUE="" SIZE=32 AUTOCOMPLETE="off" PLACEHOLDER="subgenius, hacking, webguide...">
+<BUTTON TYPE="submit">SEARCH</BUTTON>
+</FORM>
+<DIV CLASS="search-status" ID="iu-search-status" ROLE="status">Loading archive index...</DIV>
+<OL CLASS="search-results" ID="iu-search-results"></OL>
+<DIV CLASS="search-home">
 <A HREF="/iu/home.htm"><IMG BORDER=0 WIDTH=450 HEIGHT=25 SRC="/iu/navart/home-clean-hd.png" ALT="home"></A>
-<P>
-&nbsp;
-</TD>
-</TR>
-</TABLE>
-
-<script type="text/javascript">
-var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
-document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
-</script>
-<script type="text/javascript">
-var pageTracker = _gat._getTracker("UA-4216807-3");
-pageTracker._initData();
-pageTracker._trackPageview();
-</script>
-</body>
+</DIV>
+</SECTION>
+</MAIN>
+<SCRIPT SRC="/iu/search/search.js?v=20260708-static-search"></SCRIPT>
+</BODY>
 </HTML>

@@ -18,9 +18,12 @@ This folder contains repo-local validation and generation helpers.
 
 - `check-archive-links.py`: scans preserved HTML files for missing local links
   and assets. It exits nonzero while missing local targets remain.
+- `build-search-index.py`: generates `iu/search/search-index.json` for the
+  static client-side archive search page.
 
 Example:
 
 ```bash
 python3 scripts/check-archive-links.py --limit 25
+python3 scripts/build-search-index.py
 ```

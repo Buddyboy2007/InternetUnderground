@@ -1,5 +1,36 @@
-# Starter target queue for HAID spruce passes
-index.html
-iu/index.html
-iu/webguide/index.html
-iu/contact/index.html
+# HAID spruce target queue
+
+# Completed mobile pilot (reference): 2026-07-07 WebGuide culture detail pages
+# These pages were already updated and verified; keep commented out unless intentionally re-reviewed.
+# iu/webguide/culture/c_95a.htm
+# iu/webguide/culture/c_aa.htm
+# iu/webguide/culture/c_ab.htm
+# iu/webguide/culture/c_ac.htm
+# iu/webguide/culture/c_afa.htm
+# iu/webguide/culture/c_afb2.htm
+# iu/webguide/culture/c_ak.htm
+# iu/webguide/culture/c_ali.htm
+# iu/webguide/culture/c_alo.htm
+# iu/webguide/culture/c_aoesofw.htm
+# iu/webguide/culture/c_api.htm
+# iu/webguide/culture/c_aptm.htm
+# iu/webguide/culture/c_av.htm
+# iu/webguide/culture/c_awm.htm
+# iu/webguide/culture/c_bbo.htm
+# iu/webguide/culture/c_bfgotm.htm
+# iu/webguide/culture/c_bpf.htm
+# iu/webguide/culture/c_bt.htm
+# iu/webguide/culture/c_cazi.htm
+# iu/webguide/culture/c_ccw.htm
+# iu/webguide/culture/c_cdi.htm
+# iu/webguide/culture/c_cds.htm
+# iu/webguide/culture/c_cf.htm
+# iu/webguide/culture/c_cfwb.htm
+
+# 2026-07-07 viewport metadata pass:
+# Remaining missing viewport tags in `iu/` and repo HTML/HTM snapshots are now fixed.
+# Keep this queue empty until new mobile/readability batches are queued.
+
+# Next batches
+# Replace this section with file paths and uncomment when ready to run.
+# iu/webguide/culture/<next_batch_file>.htm

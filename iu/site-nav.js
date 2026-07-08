@@ -32,6 +32,81 @@
 		nav.appendChild(link);
 	}
 
+	var deadArchiveTargets = {
+		"/iu/online/dmcall/": true,
+		"/iu/online/reviews/games/drowngod/DgPatch5.exe": true,
+		"/iu/online/unamail/": true,
+		"/iu/webguide/entertain/e_afh.htm": true,
+		"/iu/webguide/entertain/e_cmsa.htm": true,
+		"/iu/webguide/entertain/e_dtgsa.htm": true,
+		"/iu/webguide/entertain/e_mlinkskey.htm": true,
+		"/iu/webguide/entertain/e_ntsgr.htm": true,
+		"/iu/webguide/read/r_ba.htm": true,
+		"/iu/webguide/read/r_cv.htm": true,
+		"/iu/webguide/rec/rc_bandjhm.htm": true,
+		"/iu/webguide/rec/rc_darinha.htm": true,
+		"/iu/webguide/rec/rc_elecpost.htm": true,
+		"/iu/webguide/rec/rc_fruitgame.htm": true,
+		"/iu/webguide/rec/rc_hoslime.htm": true,
+		"/iu/webguide/rec/rc_httiyhab.htm": true,
+		"/iu/webguide/rec/rc_mtbrev.htm": true,
+		"/iu/webguide/rec/rc_ttaogtue.htm": true,
+		"/iu/webguide/tech/tc_anawbap.htm": true,
+		"/iu/webguide/tech/tc_chotn.htm": true,
+		"/iu/webguide/tech/tc_emblaze.htm": true,
+		"/iu/webguide/tech/tc_fos.htm": true,
+		"/iu/webguide/tech/tc_gmsc.htm": true,
+		"/iu/webguide/tech/tc_jbcp.htm": true,
+		"/iu/webguide/tech/tc_ttwttyh.htm": true,
+		"/iu/webguide/tunes/tune_.bhphtm": true,
+		"/iu/webguide/tunes/tune_sohp.htm": true,
+		"/iu/webguide/tunes/tune_ulhp.htm": true,
+		"/iu/webguide/tunes/tunerocktrop.htm": true
+	};
+
+	function normalizeArchivePath(pathname) {
+		return pathname
+			.replace(/^\/InternetUnderground\/iu\//, "/iu/")
+			.replace(/\/index\.html?$/i, "/");
+	}
+
+	function markDeadArchiveLinks() {
+		var links = document.querySelectorAll("a[href]");
+		Array.prototype.forEach.call(links, function (link) {
+			var url;
+			var path;
+			var flag;
+			var label;
+
+			try {
+				url = new URL(link.getAttribute("href"), window.location.href);
+			} catch (error) {
+				return;
+			}
+
+			if (url.origin !== window.location.origin) {
+				return;
+			}
+
+			path = normalizeArchivePath(url.pathname);
+			if (!deadArchiveTargets[path] || link.getAttribute("data-iu-dead-link") === "true") {
+				return;
+			}
+
+			label = (link.textContent || link.getAttribute("href") || "Link").replace(/\s+/g, " ").trim();
+			link.classList.add("iu-dead-link");
+			link.setAttribute("data-iu-dead-link", "true");
+			link.setAttribute("aria-label", label + " (archived target missing)");
+			link.title = link.title ? link.title + " - Archived target missing" : "Archived target missing";
+
+			flag = document.createElement("span");
+			flag.className = "iu-dead-link__flag";
+			flag.setAttribute("aria-hidden", "true");
+			flag.appendChild(document.createTextNode("missing"));
+			link.appendChild(flag);
+		});
+	}
+
 	function ensureStyles() {
 		if (document.getElementById("iu-site-header-styles")) {
 			return;
@@ -47,6 +122,8 @@
 		style.textContent = [
 			".iu-skip-link{position:absolute;top:8px;left:8px;z-index:10000;padding:8px 10px;background:#f6d24a;color:#080808;font:700 14px/1 Arial,Helvetica,sans-serif;text-decoration:none;transform:translateY(-160%);}",
 			".iu-skip-link:focus{transform:translateY(0);}",
+			"a.iu-dead-link{color:#c9c9c9!important;text-decoration-line:underline;text-decoration-style:wavy;text-decoration-color:#f6d24a;}",
+			".iu-dead-link__flag{display:inline-block;margin-left:.35em;padding:.05em .35em;border:1px solid currentColor;background:#111;color:#f6d24a;font:700 .72em/1.4 Arial,Helvetica,sans-serif;text-transform:uppercase;vertical-align:baseline;white-space:nowrap;}",
 			".iu-site-header{position:sticky;top:0;z-index:9999;border-bottom:2px solid #c43903;background:#070707;box-shadow:0 8px 22px rgba(0,0,0,.4);color:#f6d24a;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.2;}",
 			".iu-site-header__inner{display:flex;align-items:center;gap:14px;max-width:1120px;margin:0 auto;padding:8px 12px;}",
 			".iu-site-header__brand{flex:0 0 auto;color:#f6d24a;font-weight:700;text-decoration:none;text-transform:uppercase;letter-spacing:0;}",
@@ -106,5 +183,6 @@
 		fragment.appendChild(header);
 		fragment.appendChild(anchor);
 		document.body.insertBefore(fragment, document.body.firstChild);
+		markDeadArchiveLinks();
 	});
 }());

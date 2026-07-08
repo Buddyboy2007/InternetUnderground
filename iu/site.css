@@ -24,6 +24,26 @@ a {
 	text-underline-offset: 0.12em;
 }
 
+a.iu-dead-link {
+	color: #c9c9c9 !important;
+	text-decoration-line: underline;
+	text-decoration-style: wavy;
+	text-decoration-color: #f6d24a;
+}
+
+.iu-dead-link__flag {
+	display: inline-block;
+	margin-left: 0.35em;
+	padding: 0.05em 0.35em;
+	border: 1px solid currentColor;
+	background: #111;
+	color: #f6d24a;
+	font: 700 0.72em/1.4 Arial, Helvetica, sans-serif;
+	text-transform: uppercase;
+	vertical-align: baseline;
+	white-space: nowrap;
+}
+
 .iu-skip-link {
 	position: absolute;
 	top: 8px;

@@ -133,6 +133,10 @@ without the `/iu/` prefix.
 The entry-point smoke path still passes locally for `/` and `/iu/`; this list is
 for deeper archive restoration follow-up.
 
+The modern site shell preserves these historical `href` values and marks known
+missing link targets with a visible `missing` badge at runtime. This keeps the
+archive text intact while making dead local destinations clear to readers.
+
 Repeat the scan with:
 
 ```bash

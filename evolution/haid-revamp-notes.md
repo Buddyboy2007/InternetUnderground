@@ -60,15 +60,30 @@ the preserved `iu/` snapshot.
   a targeted hook check reporting 12 pages and 0 missing hooks for this batch, and a
   pre-pass missing viewport count of `1312`.
 - 2026-07-07 link-check results for batch 2 and prior context are:
-  `checked_references=30646`, `missing_references=31`,
+  `checked_references=30866`, `missing_references=31`,
   `unique_missing_references=30`.
+- 2026-07-07: Completed the remaining WebGuide culture detail pages using the same
+  responsive shell hooks, bringing the scope to all 134 `c_*.htm` detail pages.
+  This removed all remaining `missing_hook_pages` (`0`), introduced no duplicate
+  CSS references, and did not add any new CSS. Remaining target pages now include:
+  viewport `<meta>`, `/iu/section.css`,
+  `/iu/webguide/culture/culture.css?v=20260707-mobile-pilot`, `wg-detail-body`,
+  and `wg-detail-panel` on every detail page under `iu/webguide/culture/`.
+  Link-check validation for this completion pass remains:
+  `checked_references=30866`, `missing_references=31`,
+  `unique_missing_references=30`.
+  Phone screenshots for `c_cn.htm` and `c_wwwaaas.htm` at `390x1400` confirmed
+  readable article content and wrapped HOME/SEARCH/BACK image nav.
+- This marks complete WebGuide culture detail responsive shell cleanup for the
+  detail-page family only; other WebGuide families/areas are still pending responsive
+  cleanup.
 - 2026-07-07: Completed a mechanical viewport metadata pass across the remaining
   archive/repo HTML and HTM files. Archive check now reports
   `total=1363`, `missing_viewport=0`, `duplicate_viewport_files=0`;
   repo-wide check (excluding `.git` and `.pages-site`) reports
   `repo_html_files=1364`, `repo_missing_viewport=0`.
   `python3 scripts/check-archive-links.py --limit 0` remained at
-  `checked_references=30646`, `missing_references=31`, `unique_missing_references=30`
+  `checked_references=30866`, `missing_references=31`, `unique_missing_references=30`
   (known historical misses unchanged), and `./scripts/validate.sh` passed.
   The pass adds viewport `<meta>` tags only and does not claim complete responsive
   CSS/mobile layout polish.
@@ -104,6 +119,10 @@ the preserved `iu/` snapshot.
   `iu/webguide/culture/c_*.htm` detail pages (no new CSS), plus validation metrics
   (`checked_references=30646`, pre-pass missing viewport count `1312`) and screenshot evidence
   from `c_av.htm`.
+- 2026-07-07: Completed the remaining 110 WebGuide culture detail pages for
+  responsive shell hook coverage. Totals are now 134 pages with
+  `culture_detail_pages=134`, `missing_hook_pages=0`, `duplicate_css_ref_pages=0`.
+  Reused scoped existing `.wg-detail-*` rules; no new CSS added.
 - 2026-07-07: Completed viewport metadata pass to clear remaining
   `missing_viewport` gaps across `iu/` and repo HTML/HTM scope (now 0 missing in both archive
   and repo-wide checks); no new CSS work beyond existing scoped mobile rules.

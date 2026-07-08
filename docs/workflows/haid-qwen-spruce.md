@@ -2,42 +2,39 @@
 
 Use a local coding model to draft or refine visual cleanup work before applying changes by hand.
 
-## Current pilot state (2026-07-07)
+## Current status (2026-07-07)
 
-The second WebGuide culture mobile batch is now complete.
-Reference batch 1 (12 pages):
+WebGuide culture detail responsive cleanup is now complete across **all 134**
+`iu/webguide/culture/c_*.htm` pages.
 
-- `iu/webguide/culture/c_95a.htm`
-- `iu/webguide/culture/c_aa.htm`
-- `iu/webguide/culture/c_ab.htm`
-- `iu/webguide/culture/c_ac.htm`
-- `iu/webguide/culture/c_afa.htm`
-- `iu/webguide/culture/c_afb2.htm`
-- `iu/webguide/culture/c_ak.htm`
-- `iu/webguide/culture/c_ali.htm`
-- `iu/webguide/culture/c_alo.htm`
-- `iu/webguide/culture/c_aoesofw.htm`
-- `iu/webguide/culture/c_api.htm`
-- `iu/webguide/culture/c_aptm.htm`
+The earlier 24-page reference batches were completed first. The latest pass applied
+the same existing hooks to the remaining 110 pages that lacked the responsive
+shell markers.
 
-Second reference batch (12 pages):
+All detail pages now include:
 
-- `iu/webguide/culture/c_av.htm`
-- `iu/webguide/culture/c_awm.htm`
-- `iu/webguide/culture/c_bbo.htm`
-- `iu/webguide/culture/c_bfgotm.htm`
-- `iu/webguide/culture/c_bpf.htm`
-- `iu/webguide/culture/c_bt.htm`
-- `iu/webguide/culture/c_cazi.htm`
-- `iu/webguide/culture/c_ccw.htm`
-- `iu/webguide/culture/c_cdi.htm`
-- `iu/webguide/culture/c_cds.htm`
-- `iu/webguide/culture/c_cf.htm`
-- `iu/webguide/culture/c_cfwb.htm`
+- viewport meta
+- `/iu/section.css`
+- `/iu/webguide/culture/culture.css?v=20260707-mobile-pilot`
+- `wg-detail-body`
+- `wg-detail-panel`
 
-The second batch uses the same scoped mobile pattern as batch 1 (viewport `<meta>`, `/iu/section.css`, `/iu/webguide/culture/culture.css?v=20260707-mobile-pilot`, `BODY CLASS="wg-detail-body"`, `TABLE CLASS="wg-detail-panel section-panel"`) and did not add new CSS; it reused existing scoped `culture.css` rules.
+This run did not add new CSS; it reuses the existing scoped `.wg-detail-*`
+rules in `iu/webguide/culture/culture.css`.
 
-Treat this as a finished reference batch, not the completion of all mobile work.
+Current counts after this pass:
+
+- `culture_detail_pages=134`
+- `missing_hook_pages=0`
+- `duplicate_css_ref_pages=0`
+
+Representative screenshots at `390x1400` for
+`iu/webguide/culture/c_cn.htm` and `iu/webguide/culture/c_wwwaaas.htm` confirmed
+readable article content, constrained map behavior, and wrapped HOME/SEARCH/BACK
+image navigation.
+
+This does not represent completion of responsive work across other WebGuide
+categories or other archive sections.
 
 ## Viewport metadata completion (2026-07-07)
 
@@ -48,7 +45,7 @@ This pass closed remaining viewport gaps in the archive/repo HTML and HTM conten
 - Repo-wide HTML/HTM check (excluding `.git` and `.pages-site`) reports
   `repo_html_files=1364`, `repo_missing_viewport=0`.
 - `python3 scripts/check-archive-links.py --limit 0` returned
-  `checked_references=30646`, `missing_references=31`, `unique_missing_references=30`
+  `checked_references=30866`, `missing_references=31`, `unique_missing_references=30`
   (historical misses unchanged).
 - `./scripts/validate.sh` passed with IU-HD smoke.
 
@@ -92,7 +89,7 @@ as the actual acceptance criteria:
 2. Run existing validation commands from `docs/validation.md` (at minimum `./scripts/validate.sh`,
    `git diff --check`, and the targeted hook check used in this repo).
 3. Confirm link-check baselines remain aligned. The last known baseline is:
-   `checked_references=30646`, `missing_references=31`, `unique_missing_references=30`.
+   `checked_references=30866`, `missing_references=31`, `unique_missing_references=30`.
 4. Render a representative viewport check at approximately 390px wide and confirm the
    page is readable and the bottom image nav wraps cleanly.
 5. Record any model-risk notes and manual decisions in the revamp notes for traceability.

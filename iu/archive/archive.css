@@ -43,6 +43,20 @@ a:hover {
 	vertical-align: top;
 }
 
+.archive-article-panel {
+	margin: 24px auto 56px;
+	max-width: calc(100% - 32px);
+}
+
+.archive-article-panel > tbody > tr > td,
+.archive-article-panel > tr > td {
+	vertical-align: top;
+}
+
+.archive-article-panel textarea {
+	max-width: 100%;
+}
+
 .archive-panel font[size="7"] {
 	font-size: 3rem;
 	line-height: 1;
@@ -105,13 +119,52 @@ a:hover {
 		padding: 18px 14px 28px;
 	}
 
+	.archive-article-panel {
+		margin: 0 auto 36px;
+		max-width: 100%;
+		width: 100% !important;
+	}
+
+	.archive-article-panel,
+	.archive-article-panel > tbody,
+	.archive-article-panel > tbody > tr,
+	.archive-article-panel > tbody > tr > td,
+	.archive-article-panel > tr,
+	.archive-article-panel > tr > td {
+		display: block;
+		width: auto !important;
+	}
+
+	.archive-article-panel > tbody > tr > td:first-child,
+	.archive-article-panel > tbody > tr > td:last-child,
+	.archive-article-panel > tr > td:first-child,
+	.archive-article-panel > tr > td:last-child {
+		display: none;
+	}
+
+	.archive-article-panel > tbody > tr > td:nth-child(2),
+	.archive-article-panel > tr > td:nth-child(2) {
+		padding: 18px 14px 28px;
+	}
+
+	.archive-article-panel textarea {
+		width: 100%;
+	}
+
 	.archive-issue-panel img[align="right"] {
 		float: none;
 		display: block;
 		margin: 0 auto 18px;
 	}
 
-	.archive-issue-panel nobr {
+	.archive-article-panel img[align="right"] {
+		float: none;
+		display: block;
+		margin: 0 auto 18px;
+	}
+
+	.archive-issue-panel nobr,
+	.archive-article-panel nobr {
 		white-space: normal;
 	}
 }

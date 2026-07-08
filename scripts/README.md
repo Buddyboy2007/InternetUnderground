@@ -8,6 +8,11 @@ This folder contains repo-local validation and generation helpers.
   contract.
 - `validate-iu-hd.sh`: starts the local IU-HD Nginx deployment and verifies
   `/` plus `/iu/` for the configured host names.
+- `test-cloudflare-pages-deploy.sh`: validates the dedicated Cloudflare Pages
+  static publishing contract and, when `IU_PAGES_BASE_URL` is set, runs live
+  HTTP smoke checks for the required Pages paths.
+- `validate.sh`: runs the repo-local generation, modern reader validation, and
+  Cloudflare Pages static contract checks.
 - `deploy-iu-hd-r620.sh`: runs an R620 preflight by default and deploys the
   IU-HD Docker stack only when called with `--apply`.
 - `plan-cloudflare-dns.sh`: inventories and plans the Cloudflare DNS changes

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internet Underground Compare</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4efe4;
+      --ink: #171512;
+      --muted: #645d50;
+      --panel: #fffaf0;
+      --line: #c9baa4;
+      --accent: #7f2d1d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top left, #fff7dc 0, var(--bg) 34rem);
+      color: var(--ink);
+      font: 16px/1.55 Georgia, "Times New Roman", serif;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    h1 {
+      margin: 0 0 .4rem;
+      font-size: clamp(2rem, 6vw, 4rem);
+      line-height: .95;
+      letter-spacing: -.04em;
+    }
+
+    p {
+      max-width: 72ch;
+    }
+
+    form {
+      display: flex;
+      gap: .75rem;
+      margin: 1.5rem 0;
+      flex-wrap: wrap;
+    }
+
+    input {
+      flex: 1 1 24rem;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: .5rem;
+      padding: .8rem .9rem;
+      font: inherit;
+      background: #fffdf8;
+      color: var(--ink);
+    }
+
+    button,
+    a.button {
+      border: 1px solid var(--accent);
+      border-radius: .5rem;
+      padding: .8rem 1rem;
+      background: var(--accent);
+      color: white;
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+      background: color-mix(in srgb, var(--panel) 92%, white);
+      box-shadow: 0 1rem 3rem rgba(0, 0, 0, .08);
+      overflow: hidden;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+      padding: .85rem 1rem;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    iframe {
+      width: 100%;
+      height: min(72vh, 900px);
+      border: 0;
+      background: white;
+    }
+
+    code {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Archive Compare</h1>
+    <p>
+      Load an Internet Underground archive path with <code>?path=/iu/...</code>.
+      This page is static so it can run unchanged on GitHub Pages, Cloudflare
+      Pages, and the R620 IU-HD lane.
+    </p>
+
+    <form id="compare-form">
+      <input id="path-input" name="path" autocomplete="off" value="/iu/archive/issue4/subgen/">
+      <button type="submit">Load archive path</button>
+    </form>
+
+    <section class="panel" aria-live="polite">
+      <div class="toolbar">
+        <span id="current-path">/iu/archive/issue4/subgen/</span>
+        <a class="button" id="open-link" href="/iu/archive/issue4/subgen/">Open raw page</a>
+      </div>
+      <iframe id="archive-frame" title="Archive path preview" src="/iu/archive/issue4/subgen/"></iframe>
+    </section>
+  </main>
+
+  <script>
+    const fallbackPath = "/iu/archive/issue4/subgen/";
+    const form = document.getElementById("compare-form");
+    const input = document.getElementById("path-input");
+    const frame = document.getElementById("archive-frame");
+    const currentPath = document.getElementById("current-path");
+    const openLink = document.getElementById("open-link");
+
+    function normalizePath(value) {
+      const trimmed = String(value || "").trim();
+      if (!trimmed || trimmed.includes("://") || trimmed.startsWith("//")) {
+        return fallbackPath;
+      }
+      const path = trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
+      return path.startsWith("/iu/") ? path : fallbackPath;
+    }
+
+    function loadPath(path, replace = false) {
+      const safePath = normalizePath(path);
+      input.value = safePath;
+      frame.src = safePath;
+      currentPath.textContent = safePath;
+      openLink.href = safePath;
+
+      const nextUrl = new URL(window.location.href);
+      nextUrl.searchParams.set("path", safePath);
+      const method = replace ? "replaceState" : "pushState";
+      window.history[method]({}, "", nextUrl);
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      loadPath(input.value);
+    });
+
+    window.addEventListener("popstate", () => {
+      loadPath(new URL(window.location.href).searchParams.get("path"), true);
+    });
+
+    loadPath(new URL(window.location.href).searchParams.get("path"), true);
+  </script>
+</body>
+</html>

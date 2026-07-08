@@ -1,5 +1,15 @@
 # Activity Log
 
+## 2026-07-08
+
+- Added the issue #41 Cloudflare Pages deployment contract for the dedicated
+  Internet Underground Pages lane, including project name, hostname plan,
+  no-build root publishing settings, smoke paths, and no-DNS-cutover guardrails.
+- Added a static `/compare/` route that can load preserved archive pages with
+  `?path=/iu/...` on Cloudflare Pages, GitHub Pages, and the R620 IU-HD lane.
+- Added `scripts/test-cloudflare-pages-deploy.sh` and `scripts/validate.sh` so
+  Pages static contract checks can run locally and against a live Pages URL.
+
 ## 2026-06-21
 
 - Broke the HAID revamp umbrella into three repo-local backlog cards for layout/typography, image cleanup, and asset structure.

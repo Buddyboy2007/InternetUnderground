@@ -47,6 +47,14 @@ Related IU-HD R620/Cloudflare endpoint:
 
 - `https://iu-hd.polyhydragames.com/`
 
+Dedicated Cloudflare Pages lane:
+
+- Project: `internetunderground`
+- Preferred hostname: `https://internetunderground.thingsiloved.com/`
+- Contract: `docs/deploy/cloudflare-pages.md`
+- Cutover rule: keep `iu-hd.polyhydragames.com` live until the Pages hostname
+  passes smoke validation and an operator explicitly approves DNS changes
+
 Track deployment-path health in `docs/deploy/issue-2-deployment-health.md`.
 
 Verification check:
@@ -60,6 +68,8 @@ Verification check:
 - Check that relative assets resolve when served from GitHub Pages
 - Run `python3 scripts/generate-spottie-news.py`
 - Run `python3 scripts/validate-modern-reader.py`
+- Run `./scripts/test-cloudflare-pages-deploy.sh` for the Cloudflare Pages
+  static publishing contract
 - Run `./scripts/test-iu-hd-deploy.sh` for the IU-HD deploy contract
 - Run `./scripts/validate-iu-hd.sh` for the local Nginx smoke path
 

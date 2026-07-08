@@ -57,6 +57,30 @@ a:hover {
 	max-width: 100%;
 }
 
+.archive-subgenius-body {
+	background-color: #340158;
+	--section-panel-bg: #fff6bd;
+	--section-panel-border: 2px solid rgba(52, 1, 88, 0.28);
+	--section-panel-shadow: 0 18px 52px rgba(0, 0, 0, 0.34);
+}
+
+.archive-subgenius-panel {
+	margin: 24px auto 56px;
+	max-width: min(920px, calc(100% - 32px));
+	color: #340158;
+	background: #fff6bd;
+}
+
+.archive-subgenius-panel > tbody > tr > td,
+.archive-subgenius-panel > tr > td {
+	vertical-align: top;
+}
+
+.archive-subgenius-panel > tbody > tr > td:nth-child(2),
+.archive-subgenius-panel > tr > td:nth-child(2) {
+	padding: 18px 22px 32px;
+}
+
 .archive-panel font[size="7"] {
 	font-size: 3rem;
 	line-height: 1;
@@ -165,6 +189,45 @@ a:hover {
 
 	.archive-issue-panel nobr,
 	.archive-article-panel nobr {
+		white-space: normal;
+	}
+
+	.archive-subgenius-panel {
+		margin: 0 auto 36px;
+		max-width: 100%;
+		width: 100% !important;
+	}
+
+	.archive-subgenius-panel,
+	.archive-subgenius-panel > tbody,
+	.archive-subgenius-panel > tbody > tr,
+	.archive-subgenius-panel > tbody > tr > td,
+	.archive-subgenius-panel > tr,
+	.archive-subgenius-panel > tr > td {
+		display: block;
+		width: auto !important;
+	}
+
+	.archive-subgenius-panel > tbody > tr > td:first-child,
+	.archive-subgenius-panel > tbody > tr > td:last-child,
+	.archive-subgenius-panel > tr > td:first-child,
+	.archive-subgenius-panel > tr > td:last-child {
+		display: none;
+	}
+
+	.archive-subgenius-panel > tbody > tr > td:nth-child(2),
+	.archive-subgenius-panel > tr > td:nth-child(2) {
+		padding: 18px 14px 28px;
+	}
+
+	.archive-subgenius-panel img[align="left"],
+	.archive-subgenius-panel img[align="right"] {
+		float: none;
+		display: block;
+		margin: 0 auto 18px;
+	}
+
+	.archive-subgenius-panel nobr {
 		white-space: normal;
 	}
 }

@@ -25,10 +25,18 @@
 		return "/iu/";
 	}
 
-	function appendLink(nav, href, label) {
+	function appendLink(nav, href, label, iconName) {
 		var link = document.createElement("a");
+		var icon = document.createElement("span");
+		var text = document.createElement("span");
+
 		link.href = href;
-		link.appendChild(document.createTextNode(label));
+		icon.className = "iu-site-header__icon iu-site-header__icon--" + iconName;
+		icon.setAttribute("aria-hidden", "true");
+		text.className = "iu-site-header__label";
+		text.appendChild(document.createTextNode(label));
+		link.appendChild(icon);
+		link.appendChild(text);
 		nav.appendChild(link);
 	}
 
@@ -125,13 +133,17 @@
 			"a.iu-dead-link{color:#c9c9c9!important;text-decoration-line:underline;text-decoration-style:wavy;text-decoration-color:#f6d24a;}",
 			".iu-dead-link__flag{display:inline-block;margin-left:.35em;padding:.05em .35em;border:1px solid currentColor;background:#111;color:#f6d24a;font:700 .72em/1.4 Arial,Helvetica,sans-serif;text-transform:uppercase;vertical-align:baseline;white-space:nowrap;}",
 			".iu-site-header{position:sticky;top:0;z-index:9999;border-bottom:2px solid #c43903;background:#070707;box-shadow:0 8px 22px rgba(0,0,0,.4);color:#f6d24a;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.2;}",
-			".iu-site-header__inner{display:flex;align-items:center;gap:14px;max-width:1120px;margin:0 auto;padding:8px 12px;}",
-			".iu-site-header__brand{flex:0 0 auto;color:#f6d24a;font-weight:700;text-decoration:none;text-transform:uppercase;letter-spacing:0;}",
-			".iu-site-header__nav{display:flex;flex:1 1 auto;flex-wrap:wrap;align-items:center;gap:4px;justify-content:flex-end;}",
-			".iu-site-header__nav a{display:inline-flex;align-items:center;min-height:32px;padding:6px 9px;border:1px solid rgba(246,210,74,.32);background:#111;color:#f3f3f3;font-weight:700;text-decoration:none;}",
+			".iu-site-header__inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;max-width:1120px;margin:0 auto;padding:8px 12px;}",
+			".iu-site-header__brand{grid-column:2;color:#f6d24a;font-weight:900;text-decoration:none;text-transform:uppercase;letter-spacing:0;text-align:center;text-shadow:2px 2px 0 #000,3px 3px 0 #7b1f06;}",
+			".iu-site-header__nav{grid-column:3;display:flex;flex-wrap:wrap;align-items:center;gap:5px;justify-content:flex-end;}",
+			".iu-site-header__nav a{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:5px 8px;border:2px solid #6f6f6f;border-top-color:#f5f5f5;border-left-color:#f5f5f5;background:#c9c9c9;color:#070707;font-weight:700;text-decoration:none;box-shadow:1px 1px 0 #000;}",
+			".iu-site-header__icon{position:relative;display:inline-block;width:15px;height:15px;flex:0 0 15px;background:#111;border:1px solid #000;box-shadow:inset 1px 1px 0 rgba(255,255,255,.55);}",
+			".iu-site-header__icon--home{background:linear-gradient(135deg,transparent 0 32%,#d7261e 33% 48%,transparent 49%),linear-gradient(#f6d24a 0 0) 4px 7px/7px 6px no-repeat,#2f5fb3;}",
+			".iu-site-header__icon--current{background:linear-gradient(#fff 0 0) 3px 3px/9px 9px no-repeat,linear-gradient(#222 0 0) 5px 5px/5px 1px no-repeat,linear-gradient(#222 0 0) 5px 8px/5px 1px no-repeat,#1f9f65;}",
+			".iu-site-header__icon--archives{background:linear-gradient(#f6d24a 0 0) 2px 4px/11px 8px no-repeat,linear-gradient(#c43903 0 0) 2px 3px/6px 2px no-repeat,#5b3b16;}",
 			".iu-site-header__brand:focus,.iu-site-header__brand:hover,.iu-site-header__nav a:focus,.iu-site-header__nav a:hover{background:#c43903;color:#fff;outline:2px solid #f6d24a;outline-offset:1px;}",
 			".iu-content-anchor{display:block;position:relative;top:-56px;visibility:hidden;}",
-			"@media (max-width:760px){.iu-site-header{position:static}.iu-site-header__inner{align-items:stretch;flex-direction:column;gap:8px}.iu-site-header__nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch}.iu-site-header__nav a{justify-content:center;text-align:center}}"
+			"@media (max-width:760px){.iu-site-header{position:static}.iu-site-header__inner{display:flex;align-items:stretch;flex-direction:column;gap:8px}.iu-site-header__brand{font-size:16px}.iu-site-header__nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch}.iu-site-header__nav a{justify-content:center;text-align:center}}"
 		].join("");
 
 		document.head.appendChild(style);
@@ -159,18 +171,14 @@
 
 		brand.className = "iu-site-header__brand";
 		brand.href = base;
-		brand.appendChild(document.createTextNode("Internet Underground"));
+		brand.appendChild(document.createTextNode("INTERNET UNDERGROUND"));
 
 		nav.className = "iu-site-header__nav";
 		nav.setAttribute("aria-label", "Site navigation");
 
-		appendLink(nav, base + "home.htm", "Home");
-		appendLink(nav, base + "current/", "Current");
-		appendLink(nav, base + "archive/", "Archives");
-		appendLink(nav, base + "online/", "Online");
-		appendLink(nav, base + "webguide/", "WebGuide");
-		appendLink(nav, base + "search/", "Search");
-		appendLink(nav, base + "contact/", "Contact");
+		appendLink(nav, base + "home.htm", "Home", "home");
+		appendLink(nav, base + "current/", "Current", "current");
+		appendLink(nav, base + "archive/", "Archives", "archives");
 
 		anchor.className = "iu-content-anchor";
 		anchor.id = "iu-content";
